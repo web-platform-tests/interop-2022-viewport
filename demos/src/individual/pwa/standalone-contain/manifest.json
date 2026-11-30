@@ -1,0 +1,14 @@
+{
+  "name": "PWA standalone (contain)",
+  "id": "/individual/pwa/standalone-contain/",
+  "start_url": "/individual/pwa/standalone-contain/",
+  "scope": "/individual/pwa/standalone-contain/",
+  "icons": [
+    {
+      "src": "/individual/pwa/icon.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    }
+  ],
+  "display": "standalone"
+}

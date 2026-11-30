@@ -1,0 +1,14 @@
+{
+  "name": "PWA standalone (cover)",
+  "id": "/individual/pwa/standalone-cover/",
+  "start_url": "/individual/pwa/standalone-cover/",
+  "scope": "/individual/pwa/standalone-cover/",
+  "icons": [
+    {
+      "src": "/individual/pwa/icon.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    }
+  ],
+  "display": "standalone"
+}
