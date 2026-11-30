@@ -1,0 +1,14 @@
+{
+  "name": "PWA (auto)",
+  "id": "/individual/pwa/auto/",
+  "start_url": "/individual/pwa/auto/",
+  "scope": "/individual/pwa/auto/",
+  "icons": [
+    {
+      "src": "/individual/pwa/icon.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    }
+  ],
+  "display": "fullscreen"
+}
