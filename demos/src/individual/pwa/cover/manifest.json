@@ -1,0 +1,14 @@
+{
+  "name": "PWA (cover)",
+  "id": "/individual/pwa/cover/",
+  "start_url": "/individual/pwa/cover/",
+  "scope": "/individual/pwa/cover/",
+  "icons": [
+    {
+      "src": "/individual/pwa/icon.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    }
+  ],
+  "display": "fullscreen"
+}

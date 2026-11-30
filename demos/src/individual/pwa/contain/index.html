@@ -5,17 +5,17 @@
 	<meta charset="UTF-8" />
 	<title>Fullscreen PWA – Interop 2022 Viewport Investigation Effort Demo Pages</title>
 
-	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=contain" />
 
-  <link rel="manifest" href="manifest-cover.json" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-	<link rel="stylesheet" href="../../base.css" />
+	<link rel="stylesheet" href="../../../base.css" />
 
 	<script type="module">
-		import * as core from '../../core.js';
+		import * as core from '../../../core.js';
 
 		const update = () => {
 			document.body.setAttribute('data-vv-positioning', document.querySelector('[name="vvPosition"]:checked')?.value ?? 'absolute');
@@ -93,7 +93,7 @@
 	<div id="inputwrapper"><input type="text" /></div>
 
 	<div id="debug">
-		<h1>PWA <code>fullscreen</code> + <code>viewport-fit=cover</code> + <code>mobile-web-app-capable</code></h1>
+		<h1>PWA <code>fullscreen</code> + <code>viewport-fit=contain</code> + <code>mobile-web-app-capable</code></h1>
 		<div id="icb-values"></div>
 		<div id="window-values"></div>
 		<div id="safe-area-values"></div>

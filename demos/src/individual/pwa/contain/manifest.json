@@ -1,0 +1,14 @@
+{
+  "name": "PWA (contain)",
+  "id": "/individual/pwa/contain/",
+  "start_url": "/individual/pwa/contain/",
+  "scope": "/individual/pwa/contain/",
+  "icons": [
+    {
+      "src": "/individual/pwa/icon.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    }
+  ],
+  "display": "fullscreen"
+}

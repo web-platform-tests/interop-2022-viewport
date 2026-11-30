@@ -1,2 +1,12 @@
 [build]
   publish = "src/"
+
+[[redirects]]
+  from = "/individual/pwa/contain.html"
+  to = "/individual/pwa/contain/"
+  status = 301
+
+[[redirects]]
+  from = "/individual/pwa/cover.html"
+  to = "/individual/pwa/cover/"
+  status = 301
