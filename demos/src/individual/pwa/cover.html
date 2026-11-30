@@ -30,6 +30,9 @@
 
 			const wv = core.getWindowValues();
 			core.write(wv, document.querySelector("#window-values"), 'window');
+
+			const saiv = core.getSafeAreaInsetValues();
+			core.write(saiv, document.querySelector("#safe-area-values"), 'safe-area-insets');
 		};
 
 		core.init(update);
@@ -93,6 +96,7 @@
 		<h1>PWA <code>fullscreen</code> + <code>viewport-fit=cover</code> + <code>mobile-web-app-capable</code></h1>
 		<div id="icb-values"></div>
 		<div id="window-values"></div>
+		<div id="safe-area-values"></div>
 	</div>
 
 	<div class="heightdebugger"></div>

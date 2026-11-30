@@ -225,6 +225,39 @@ const getScreenValues = () => {
 };
 export { getScreenValues };
 
+const SAFE_AREA_INSETS = {
+	sait: 'env(safe-area-inset-top, 0)',
+	sair: 'env(safe-area-inset-right, 0)',
+	saib: 'env(safe-area-inset-bottom, 0)',
+	sail: 'env(safe-area-inset-left, 0)',
+	samit: 'env(safe-area-max-inset-top, 0)',
+	samir: 'env(safe-area-max-inset-right, 0)',
+	samib: 'env(safe-area-max-inset-bottom, 0)',
+	samil: 'env(safe-area-max-inset-left, 0)',
+};
+
+let safeAreaInsetsInitialized = false;
+const initSafeAreaInsets = () => {
+	if (safeAreaInsetsInitialized) return;
+	for (const [key, value] of Object.entries(SAFE_AREA_INSETS)) {
+		document.documentElement.style.setProperty(`--${key}`, value);
+	}
+	safeAreaInsetsInitialized = true;
+};
+
+const getSafeAreaInsetValues = () => {
+	initSafeAreaInsets();
+	const styles = getComputedStyle(document.documentElement);
+
+	return Object.fromEntries(
+		Object.keys(SAFE_AREA_INSETS).map((key) => [
+			key,
+			styles.getPropertyValue(`--${key}`).trim(),
+		])
+	);
+};
+export { getSafeAreaInsetValues };
+
 const initOptionsModal = (update) => {
 	if (!document.querySelector('#btnOptions')) return;
 
@@ -323,13 +356,29 @@ const init = (update, autoTick = 0) => {
 	initVirtualKeyboardIntegration();
 	initVisualViewportIntegration();
 	initFullscreenToggle();
+	initSafeAreaInsets();
 
-	// Update on scroll/resize
+	// Update on scroll/resize/orientation/fullscreen/safe-area changes
 	window.addEventListener('scroll', update, { passive: true });
+	window.addEventListener('resize', update, { passive: true });
 	window.visualViewport.addEventListener('scroll', update, { passive: true });
 	window.visualViewport.addEventListener('resize', update, { passive: true });
+	document.addEventListener('fullscreenchange', update);
+	if (screen.orientation) {
+		screen.orientation.addEventListener('change', update);
+	} else {
+		window.addEventListener('orientationchange', update);
+	}
+	if ('virtualKeyboard' in navigator) {
+		navigator.virtualKeyboard.addEventListener('geometrychange', update);
+	}
+	const fixer = document.querySelector('#fixer');
+	if (fixer && 'ResizeObserver' in window) {
+		new ResizeObserver(update).observe(fixer);
+	}
 
 	// Make sure we have values on load
+	window.addEventListener('load', update);
 	setTimeout(update, 100);
 
 	if (autoTick) {
