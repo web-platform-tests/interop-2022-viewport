@@ -3,139 +3,109 @@
 
 <head>
 	<meta charset="UTF-8" />
-	<title>Standalone PWA – Interop 2022 Viewport Investigation Effort Demo Pages</title>
+	<title>Standalone PWA (viewport-fit=auto) – Interop 2022 Viewport Investigation Effort Demo Pages</title>
 
 	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=auto" />
 
-  <link rel="manifest" href="manifest.json" />
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<link rel="manifest" href="manifest.json" />
+	<meta name="mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-capable" content="yes" />
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
-	<link rel="stylesheet" href="../../../base.css" />
-
-	<script type="module">
-		import * as core from '../../../core.js';
-
-		const update = () => {
-			document.body.setAttribute('data-vv-positioning', document.querySelector('[name="vvPosition"]:checked')?.value ?? 'absolute');
-
-			const vvv = core.getVisualViewPortValues({
-				clampOffsets: true,
-			});
-			core.syncVisualViewportValuesToCustomProperties(vvv);
-
-			const icbv = core.getICBValues();
-			core.write(icbv, document.querySelector("#icb-values"), 'icb (document.documentElement)');
-
-			const wv = core.getWindowValues();
-			core.write(wv, document.querySelector("#window-values"), 'window');
-
-			const saiv = core.getSafeAreaInsetValues();
-			core.write(saiv, document.querySelector("#safe-area-values"), 'safe-area-insets');
-		};
-
-		core.init(update);
-	</script>
-	<style>
-		#fixer {
-			position: fixed;
-			pointer-events: none;
-			background-color: rgb(0 255 0 / 0.2);
-			top: env(safe-area-inset-top, 0);
-			right: env(safe-area-inset-right, 0);
-			bottom: env(safe-area-inset-bottom, 0);
-			left: env(safe-area-inset-left, 0);
-		}
-
-		#fixer0 {
-			position: fixed;
-			pointer-events: none;
-			background-color: rgb(0 0 255 / 0.2);
-			inset: 0;
-		}
-
-		#bottom, #top {
-			position: fixed;
-			height: 5px;
-			pointer-events: none;
-			background: lime;
-			z-index: 1;
-			width: 75vw;
-			left: 12.5vw;
-		}
-		#bottom {
-			bottom: 0;
-		}
-		#top {
-			top: 0
-		}
-
-	#left, #right {
-		position: fixed;
-		width: 5px;
-		pointer-events: none;
-		background: hotpink;
-		z-index: 1;
-		height: 75vh;
-		top: 12.5vh;
-	}
-	#left {
-		left: 0;
-	}
-	#right {
-		right: 0
-	}
-
-		#debug {
-			top: calc(var(--vvpt, 0px) + env(safe-area-inset-top, 0px));
-			left: calc(var(--vvpl, 0px) + env(safe-area-inset-left, 0px));
-			width: calc(var(--vvw, 100%) - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
-			height: calc(var(--vvh, 100vh) - env(safe-area-inset-top, 0px));
-		}
-
-		#btnOptions {
-			top: calc(1em + env(safe-area-inset-top, 0px));
-			right: calc(1em + env(safe-area-inset-right, 0px));
-		}
-	</style>
+	<link rel="stylesheet" href="../app.css" />
+	<script type="module" src="../app.js"></script>
 </head>
 
-<body translate="no">
-	<div id="inputwrapper"><input type="text" /></div>
+<body id="top">
+	<header class="top-bar">
+		<div class="top-bar__inner">
+			<a class="masthead" href="#top">PWA</a>
+			<a class="top-bar__link" href="debugger.html">Debugger</a>
+		</div>
+	</header>
 
-	<div id="debug">
-		<h1>PWA <code>standalone</code> + <code>viewport-fit=auto</code> + <code>mobile-web-app-capable</code></h1>
-		<div id="icb-values"></div>
-		<div id="window-values"></div>
-		<div id="safe-area-values"></div>
+	<main class="page-main">
+		<article>
+			<header class="article-header">
+				<h1>PWA: <code>display: standalone</code> + <code>viewport-fit=auto</code></h1>
+				<p class="article-standfirst">
+					This is a PWA to test the combination of the manifest’s <code>display: standalone</code> value and <code>viewport-fit=auto</code>.
+				</p>
+			</header>
+
+			<div class="article-body">
+				<p>
+					This is some filler text to make the page tall enough to scroll. Scroll down to see how content moves behind the fixed top bar and fixed bottom bar.
+				</p>
+				<p>
+					More filler text so the document extends well past the height of the viewport. As you scroll, the top bar stays pinned to the top edge and the bottom bar stays pinned to the bottom edge.
+				</p>
+				<p>
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+				</p>
+				<p>
+					Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+				</p>
+				<p>
+					Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris. Integer in mauris eu nibh euismod gravida.
+				</p>
+				<p>
+					Praesent dapibus, neque id cursus faucibus, tortor neque egestas augue, eu vulputate magna eros eu erat. Aliquam erat volutpat. Nam dui mi, tincidunt quis, accumsan porttitor, facilisis luctus, metus.
+				</p>
+				<p>
+					Phasellus ultrices nulla quis nibh. Quisque a lectus. Donec consectetuer ligula vulputate sem tristique cursus. Nam nulla quam, gravida non, commodo a, sodales sit amet, nisi.
+				</p>
+				<p>
+					Pellentesque fermentum dolor. Aliquam quam lectus, facilisis auctor, ultrices ut, elementum vulputate, nunc. Sed adipiscing ornare risus. Morbi est est, blandit sit amet, sagittis vel, euismod vel, velit.
+				</p>
+				<p>
+					Mauris nibh felis, adipiscing varius, adipiscing in, lacinia vel, tellus. Suspendisse ac urna. Etiam pellentesque mauris ut lectus. Nunc tellus ante, mattis eget, gravida vitae, ultricies ac, leo.
+				</p>
+				<p>
+					Integer leo pede, ornare a, lacinia eu, vulputate vel, nisl. Suspendisse mauris. Fusce accumsan mollis eros. Pellentesque a diam sit amet mi ullamcorper vehicula.
+				</p>
+				<p>
+					This is the last paragraph of filler text at the bottom of the page.
+				</p>
+			</div>
+
+			<footer class="article-footer">
+				<a href="debugger.html">Open debugger.html</a>
+				<a href="../">All PWA variants</a>
+			</footer>
+		</article>
+	</main>
+
+	<div class="overlay-viewport" id="overlay-viewport" aria-hidden="true"></div>
+	<div class="overlay-sai" id="overlay-safe-areas" aria-hidden="true">
+		<div class="sai-rect sai-rect--top" id="sai-top"></div>
+		<div class="sai-rect sai-rect--right" id="sai-right"></div>
+		<div class="sai-rect sai-rect--bottom" id="sai-bottom"></div>
+		<div class="sai-rect sai-rect--left" id="sai-left"></div>
+	</div>
+	<div class="overlay-readouts" aria-live="polite">
+		<span class="overlay-readout overlay-readout--viewport" id="readout-viewport"></span>
+		<span class="overlay-readout overlay-readout--sai" id="readout-safe-area"></span>
 	</div>
 
-	<div class="heightdebugger"></div>
-
-	<div id="fixer"></div>
-	<div id="fixer0"></div>
-
-	<div id="top"></div>
-	<div id="bottom"></div>
-	<div id="left"></div>
-	<div id="right"></div>
-
-	<button id="btnOptions">options</button>
-	<dialog id="options">
-		<header>
-			<button id="btnOptionsClose">close</button>
-			<h1>Options</h1>
-		</header>
-		<section>
-			<h3>Virtual Keyboard</h3>
-			<div class="option"><input type="checkbox" id="optVirtualKeyboardOverlaysContent" name="optVirtualKeyboardOverlaysContent" /><label for="optVirtualKeyboardOverlaysContent">Virtual Keyboard Overlays Content</label></div>
-		</section>
-		<section>
-			<h3>Fullscreen</h3>
-			<div class="option"><input type="checkbox" id="optGoFullScreen" name="optGoFullScreen" /><label for="optGoFullScreen">Fullscreen</label></div>
-		</section>
-	</dialog>
+	<div class="bottom-bar" role="toolbar" aria-label="Demo controls">
+		<div class="bottom-bar__inner">
+			<div class="bottom-bar__controls">
+				<button type="button" class="bar-btn" id="btnOverlayViewport" aria-pressed="false">
+					<span class="bar-btn__swatch bar-btn__swatch--viewport" aria-hidden="true"></span>
+					<span>Viewport</span>
+				</button>
+				<button type="button" class="bar-btn" id="btnOverlaySafeArea" aria-pressed="false">
+					<span class="bar-btn__swatch bar-btn__swatch--sai" aria-hidden="true"></span>
+					<span>Safe Areas</span>
+				</button>
+			</div>
+			<label class="bar-option">
+				<input type="checkbox" id="optUseSafeAreaInsets" checked />
+				<span>Use the safe-area-insets</span>
+			</label>
+		</div>
+	</div>
 </body>
 
 </html>
