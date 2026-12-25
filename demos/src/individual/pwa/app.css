@@ -47,7 +47,7 @@
 }
 
 :root.no-safe-area-insets,
-:root:has(#optUseSafeAreaInsets:not(:checked)) {
+:root:has(#btnUseSafeAreaInsets[aria-pressed="false"]) {
 	--sai-top: 0px;
 	--sai-right: 0px;
 	--sai-bottom: 0px;
@@ -122,18 +122,18 @@ code {
 }
 
 .top-bar__inner {
-	display: flex;
-	flex-wrap: wrap;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
 	align-items: center;
-	justify-content: space-between;
 	gap: 0.75rem;
 	min-block-size: var(--top-bar-height);
-	max-inline-size: 64ch;
-	margin-inline: auto;
 	padding: 0.35rem 1.25rem;
 }
 
 .masthead {
+	grid-column: 2;
+	justify-self: center;
+	text-align: center;
 	font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
 	font-size: 1.1rem;
 	font-weight: 700;
@@ -142,6 +142,8 @@ code {
 }
 
 .top-bar__link {
+	grid-column: 3;
+	justify-self: end;
 	display: inline-flex;
 	align-items: center;
 	min-block-size: var(--target-size);
@@ -158,8 +160,6 @@ code {
 
 /* Main Content */
 .page-main {
-	max-inline-size: 64ch;
-	margin-inline: auto;
 	padding-top: calc(var(--top-bar-actual, var(--top-bar-height) + var(--sai-top)) + 1.75rem);
 	padding-bottom: calc(var(--bottom-bar-actual, var(--bottom-bar-height) + var(--sai-bottom)) + 2.5rem);
 	padding-left: calc(1.25rem + var(--sai-left));
@@ -234,37 +234,30 @@ code {
 
 .bottom-bar__inner {
 	display: flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: center;
-	justify-content: space-between;
-	gap: 0.35rem 0.75rem;
+	justify-content: center;
+	gap: 0.4rem;
 	min-block-size: var(--bottom-bar-height);
-	max-inline-size: 64ch;
-	margin-inline: auto;
-	padding: 0.4rem 1.25rem;
-}
-
-.bottom-bar__controls {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.5rem;
+	padding: 0.45rem 0.75rem;
 }
 
 .bar-btn {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.45rem;
+	justify-content: center;
+	gap: 0.35rem;
 	min-block-size: max(2.2rem, var(--target-size));
 	min-inline-size: var(--target-size);
-	padding: 0.35rem 0.75rem;
+	padding: 0.35rem 0.6rem;
 	border: 1px solid var(--border);
 	border-radius: 3px;
 	background-color: var(--btn-bg);
 	color: var(--text);
 	font: inherit;
-	font-size: 0.85rem;
+	font-size: 0.82rem;
 	font-weight: 500;
+	white-space: nowrap;
 	cursor: pointer;
 }
 
@@ -291,26 +284,6 @@ code {
 
 .bar-btn__swatch--sai {
 	background-color: var(--overlay-sai);
-}
-
-.bar-option {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.45rem;
-	min-block-size: max(2.2rem, var(--target-size));
-	font-size: 0.85rem;
-	font-weight: 500;
-	color: var(--text);
-	cursor: pointer;
-	user-select: none;
-}
-
-.bar-option input[type="checkbox"] {
-	inline-size: 1.05rem;
-	block-size: 1.05rem;
-	margin: 0;
-	accent-color: var(--text);
-	cursor: pointer;
 }
 
 /* Overlays */
@@ -395,8 +368,6 @@ body.show-safe-area-overlay .overlay-sai {
 	flex-direction: column;
 	align-items: flex-start;
 	gap: 0.35rem;
-	max-inline-size: 64ch;
-	margin-inline: auto;
 }
 
 .overlay-readout {

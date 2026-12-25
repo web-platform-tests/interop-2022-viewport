@@ -1,6 +1,6 @@
 const btnViewport = document.querySelector('#btnOverlayViewport');
 const btnSafeArea = document.querySelector('#btnOverlaySafeArea');
-const optUseSafeAreaInsets = document.querySelector('#optUseSafeAreaInsets');
+const btnUseSafeAreaInsets = document.querySelector('#btnUseSafeAreaInsets');
 const topBar = document.querySelector('.top-bar');
 const bottomBar = document.querySelector('.bottom-bar');
 const overlayViewport = document.querySelector('#overlay-viewport');
@@ -23,8 +23,9 @@ const syncBarHeights = () => {
 };
 
 const syncSafeAreaOption = () => {
-	if (!optUseSafeAreaInsets) return;
-	document.documentElement.classList.toggle('no-safe-area-insets', !optUseSafeAreaInsets.checked);
+	if (!btnUseSafeAreaInsets) return;
+	const enabled = btnUseSafeAreaInsets.getAttribute('aria-pressed') === 'true';
+	document.documentElement.classList.toggle('no-safe-area-insets', !enabled);
 	syncBarHeights();
 };
 
@@ -57,8 +58,10 @@ const wireToggle = (button, className) => {
 wireToggle(btnViewport, 'show-viewport-overlay');
 wireToggle(btnSafeArea, 'show-safe-area-overlay');
 
-if (optUseSafeAreaInsets) {
-	optUseSafeAreaInsets.addEventListener('change', () => {
+if (btnUseSafeAreaInsets) {
+	btnUseSafeAreaInsets.addEventListener('click', () => {
+		const nextEnabled = btnUseSafeAreaInsets.getAttribute('aria-pressed') !== 'true';
+		btnUseSafeAreaInsets.setAttribute('aria-pressed', String(nextEnabled));
 		syncSafeAreaOption();
 		updateReadouts();
 	});

@@ -19,7 +19,7 @@
 <body id="top">
 	<header class="top-bar">
 		<div class="top-bar__inner">
-			<a class="masthead" href="#top">PWA</a>
+			<a class="masthead" href="#top">My PWA</a>
 			<a class="top-bar__link" href="debugger.html">Debugger</a>
 		</div>
 	</header>
@@ -90,20 +90,17 @@
 
 	<div class="bottom-bar" role="toolbar" aria-label="Demo controls">
 		<div class="bottom-bar__inner">
-			<div class="bottom-bar__controls">
-				<button type="button" class="bar-btn" id="btnOverlayViewport" aria-pressed="false">
-					<span class="bar-btn__swatch bar-btn__swatch--viewport" aria-hidden="true"></span>
-					<span>Viewport</span>
-				</button>
-				<button type="button" class="bar-btn" id="btnOverlaySafeArea" aria-pressed="false">
-					<span class="bar-btn__swatch bar-btn__swatch--sai" aria-hidden="true"></span>
-					<span>Safe Areas</span>
-				</button>
-			</div>
-			<label class="bar-option">
-				<input type="checkbox" id="optUseSafeAreaInsets" checked />
-				<span>Use the safe-area-insets</span>
-			</label>
+			<button type="button" class="bar-btn" id="btnOverlayViewport" aria-pressed="false">
+				<span class="bar-btn__swatch bar-btn__swatch--viewport" aria-hidden="true"></span>
+				<span>Viewport</span>
+			</button>
+			<button type="button" class="bar-btn" id="btnOverlaySafeArea" aria-pressed="false">
+				<span class="bar-btn__swatch bar-btn__swatch--sai" aria-hidden="true"></span>
+				<span>Safe Areas</span>
+			</button>
+			<button type="button" class="bar-btn" id="btnUseSafeAreaInsets" aria-pressed="true">
+				<span>Use insets</span>
+			</button>
 		</div>
 	</div>
 </body>
